@@ -20,7 +20,7 @@ Ram usage was taken by interpreting the results of the valgrind massif tool usin
 ### Testing on 6104 map
 Caveat here is that the pointcloud used is not expected to match well with the map data.
 
-Note that this map took about 100 seconds to construct into process into the initial map containing `datacell` types and took up 1.7 GBs of ram.
+Note that this map took about 100 seconds to process into the initial map containing `datacell` types and took up 1.7 GBs of ram.
 
 | Storage method | Lookup Speed (millions/second) | RAM usage (MB) | Compression time (s) |
 |---|---|---|---|
@@ -29,6 +29,8 @@ Note that this map took about 100 seconds to construct into process into the ini
 ### Testing on menards map
 Caveat here is that the pointcloud used is not expected to match well with the map data.
 
+Uncompressed map construction took 578 seconds.
+
 | Storage method | Lookup Speed (millions/second) | RAM usage (MB) | Compression time (s) |
 |---|---|---|---|
-| tsl::sparse_map<int hashvalue, float> |  |  |  |
+| tsl::sparse_map<int hashvalue, float> | 31.4 |  | 29 |
