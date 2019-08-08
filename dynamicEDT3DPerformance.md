@@ -1,6 +1,7 @@
 # dynamic EDT 3D performance results
 
 ## Storage of distance lookup map
+As of this writing, the best tool for this use case seems to be tsl::sparse_map.  It has the fastest access time (almost 1/2 that of the nearest competitor) and uses an order of magnitude less ram than the nearest.  It's biggest disadvantage was construction time (not recorded because it was not deemed important for our use case, just needed to be reasonable).
 
 | Storage method | Lookup Speed (millions/second) | RAM usage (MB) | Description |
 |---|---|---|---|
