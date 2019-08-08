@@ -3,6 +3,10 @@
 ## Storage of distance lookup map
 As of this writing, the best tool for this use case seems to be tsl::sparse_map.  It has the fastest access time (almost 1/2 that of the nearest competitor) and uses an order of magnitude less ram than the nearest.  It's biggest disadvantage was construction time (not recorded because it was not deemed important for our use case, just needed to be reasonable).
 
+Lookup speed was calculated by recording the time taken to compare point clouds consisting of about 26000 points and extrapolating to 1 second.
+
+Ram usage was taken by interpreting the results of the valgrind massif tool using massif-visualizer.
+
 | Storage method | Lookup Speed (millions/second) | RAM usage (MB) | Description |
 |---|---|---|---|
 | std::unordered_map<((int points) x, y, z), float> | 6.6 | 300 | Map was passed a has created by using boost::hash_combine on each point dimension |
