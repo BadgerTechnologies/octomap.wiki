@@ -29,8 +29,10 @@ Note that this map took about 100 seconds to process into the initial map contai
 ### Testing on menards map
 Caveat here is that the pointcloud used is not expected to match well with the map data.
 
-Uncompressed map construction took 578 seconds.
+Uncompressed map construction took 578 seconds and used 7GBs of ram.
+
+RAM usage is being determined for this case, but an estimate has been populated.
 
 | Storage method | Lookup Speed (millions/second) | RAM usage (MB) | Compression time (s) |
 |---|---|---|---|
-| tsl::sparse_map<int hashvalue, float> | 31.4 |  | 29 |
+| tsl::sparse_map<int hashvalue, float> | 31.4 | <200 | 29 |
